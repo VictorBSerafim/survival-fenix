@@ -38,7 +38,7 @@ Each level of Feather Falling takes 25% off the time, and level 4 cancels the ef
 
 ## Low health
 
-At 30% of your own maximum health or less, a hit gives Speed I and Strength I for 6 seconds, at most once every 5 minutes. Then comes Slowness I for 6 seconds, and a heartbeat only you can hear while your health stays low.
+At 30% of your own maximum health or less, a hit gives Speed I and Strength I for 6 seconds, at most once every 5 minutes. Then comes Slowness I for 6 seconds. There is also a heartbeat only you can hear. It stops when your health goes above 30% or 30 seconds after the last damage.
 
 ## Bed
 

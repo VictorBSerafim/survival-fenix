@@ -38,7 +38,7 @@ Cada nível de Peso-Pena tira 25% da duração, e o nível 4 anula os efeitos. O
 
 ## Pouca vida
 
-Com 30% da sua própria vida máxima ou menos, um golpe dá Velocidade I e Força I por 6 segundos, no máximo uma vez a cada 5 minutos. Depois vem Lentidão I por 6 segundos, e um som de coração que só você ouve enquanto a vida continuar baixa.
+Com 30% da sua própria vida máxima ou menos, um golpe dá Velocidade I e Força I por 6 segundos, no máximo uma vez a cada 5 minutos. Depois vem Lentidão I por 6 segundos. Também toca um som de coração que só você ouve. Ele para quando a vida passa de 30% ou 30 segundos depois do último dano.
 
 ## Cama
 
