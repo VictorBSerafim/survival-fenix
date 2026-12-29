@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "survivalfenix:font/drops.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": ["\ue000\ue001\ue002"]
+    }
+  ]
+}

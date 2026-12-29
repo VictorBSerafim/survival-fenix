@@ -1,0 +1,6 @@
+name: SurvivalFenix
+version: 1.0.0
+main: fenix.survival.SurvivalPlugin
+api-version: "1.21.4"
+softdepend: [SimpleRevive]
+description: Thirst, fall effects, adrenaline and healing in bed.

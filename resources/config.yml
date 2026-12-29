@@ -1,0 +1,87 @@
+# Depois de mudar algo, reinicie o servidor. Valores fora do intervalo aceito são trocados pelo padrão, com aviso no console.
+
+# A sede enfraquece, mas nunca causa dano nem mata.
+sede:
+  # Tempo para as 10 gotas acabarem sem nenhum esforço.
+  minutos-para-esvaziar: 40
+  # Gotas gastas por ponto de cansaço do próprio jogo (correr 10 blocos = 1 ponto, pular correndo = 0.2, atacar = 0.1).
+  # Com 0.005, correr sem parar esvazia a barra em uns 24 minutos. Use 0 para ignorar o esforço.
+  gotas-por-esforco: 0.005
+  # Gotas que uma garrafa de água devolve. A barra inteira tem 10.
+  gotas-por-garrafa: 10
+  # Cada estágio vale quando restam no máximo "ate-gotas". Os outros valores são porcentagens do normal (100 = igual ao jogo).
+  estagios:
+    leve:
+      ate-gotas: 4
+      cura-natural: 50
+      dano-causado: 100
+      dano-recebido: 100
+      velocidade: 100
+    forte:
+      ate-gotas: 2
+      cura-natural: 0
+      dano-causado: 85
+      dano-recebido: 100
+      velocidade: 100
+    sem-agua:
+      ate-gotas: 0
+      cura-natural: 0
+      dano-causado: 70
+      dano-recebido: 115
+      velocidade: 90
+  # Só estes tipos de dano aumentam com "dano-recebido". Queda, veneno, fome, fogo e afogamento ficam de fora porque
+  # a pessoa não tem como se defender deles lutando. O aumento também nunca transforma em mortal um golpe que não seria.
+  danos-que-aumentam:
+    - ENTITY_ATTACK
+    - ENTITY_SWEEP_ATTACK
+    - PROJECTILE
+    - ENTITY_EXPLOSION
+
+# Efeitos depois da queda. O dano da queda não muda. "dano-minimo" é o dano antes da armadura, em meios corações:
+# em chão comum, é a altura da queda menos 3 blocos. Peso-Pena tira 25% da duração por nível e anula tudo no nível 4.
+quedas:
+  leve:
+    dano-minimo: 5
+    nivel-lentidao: 1
+    segundos-lentidao: 2
+    segundos-tontura: 0
+  media:
+    dano-minimo: 9
+    nivel-lentidao: 2
+    segundos-lentidao: 4
+    segundos-tontura: 5
+  forte:
+    dano-minimo: 15
+    nivel-lentidao: 3
+    segundos-lentidao: 6
+    segundos-tontura: 7
+
+pouca-vida:
+  # Porcentagem da vida máxima de cada jogador.
+  limite: 30
+  adrenalina:
+    segundos: 6
+    nivel-velocidade: 1
+    nivel-forca: 1
+    # Espera entre uma adrenalina e outra. Continua contando com o jogador fora do servidor.
+    espera-segundos: 300
+  # Lentidão I quando a adrenalina passa. Use 0 para desligar.
+  segundos-cansaco: 6
+  # Por quanto tempo o coração bate depois de cada dano. Use 0 para desligar.
+  segundos-coracao: 30
+
+cama:
+  # Segundos deitado para curar meio coração. A Axolotl's Blessing cura meio coração a cada 2,5 s, e em qualquer lugar.
+  # Use 0 para desligar.
+  segundos-por-meio-coracao: 6
+
+# Gotas da barra de sede. Quem não tiver as texturas vê a sede escrita, com uma barra azul comum.
+# Cuidado: com "force: true" no vane-core, ele expulsa quem recusa ou não consegue baixar qualquer pacote, inclusive este.
+# Confira o link e o sha1 antes de reiniciar o servidor.
+texturas:
+  enabled: true
+  url: "https://raw.githubusercontent.com/VictorBSerafim/survival-fenix/main/dist/survival-fenix-textures-1.0.0.zip"
+  sha1: "f00aeb45f8576f7e81d5fc0a1dd979b0906efc93"
+  prompt: "Barra de sede deste servidor."
+  # true: quem recusar é desconectado.
+  required: false
