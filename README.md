@@ -47,7 +47,7 @@ Lying in bed heals half a heart every 6 seconds. Getting up stops it, and lying 
 ## Installation
 
 1. Back up your world.
-2. Put [`survival-fenix-1.0.0.jar`](dist/survival-fenix-1.0.0.jar) in the server's `plugins` folder.
+2. Put [`survival-fenix-1.0.1.jar`](dist/survival-fenix-1.0.1.jar) in the server's `plugins` folder.
 3. Restart the server.
 
 All values are in `plugins/SurvivalFenix/config.yml`. In-game texts and the configuration are in Brazilian Portuguese.
@@ -55,7 +55,9 @@ All values are in `plugins/SurvivalFenix/config.yml`. In-game texts and the conf
 ## Good to know
 
 - The thirst bar is a boss bar, so messages above the hotbar stay free for other plugins. Real boss bars show up together with it.
-- Players are offered a small texture pack with the drops. Without it, they see the amount in text and a blue bar. The pack makes the background of white boss bars transparent, which also affects white bars from other plugins.
+- The drops come from a texture pack. Without it, players see the amount in text and a blue bar. The pack makes the background of white boss bars transparent, which also affects white bars from other plugins.
+- By default the plugin does not offer the pack: it expects another plugin to offer the drops with the id in `texturas.id-do-pacote-do-servidor`. To use this plugin on its own, turn on `texturas.enabled`.
+- When upgrading from 1.0.0, the old `config.yml` is kept, with the plugin's own offer on. Once another plugin offers the drops, set `texturas.enabled` to `false`.
 - If [vane](https://github.com/oddlama/vane) is installed with `force: true`, vane kicks players who decline or fail to download any pack, including this one.
 - With [SimpleRevive](https://www.derekchen.dev/) 1.5.0.0, downed players get no adrenaline, tiredness or heartbeat, and their thirst is paused. SimpleRevive is optional.
 - Effects from beacons and potions are kept.

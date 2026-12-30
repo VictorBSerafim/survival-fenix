@@ -1,5 +1,5 @@
 name: SurvivalFenix
-version: 1.0.0
+version: 1.0.1
 main: fenix.survival.SurvivalPlugin
 api-version: "1.21.4"
 softdepend: [SimpleRevive]

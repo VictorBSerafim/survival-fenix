@@ -76,10 +76,14 @@ cama:
   segundos-por-meio-coracao: 6
 
 # Gotas da barra de sede. Quem não tiver as texturas vê a sede escrita, com uma barra azul comum.
+# As gotas vêm no pacote único do servidor, oferecido pelo ChestpackFenix. O "id-do-pacote-do-servidor" diz qual é esse pacote,
+# para a barra saber quem carregou as gotas. Deixe "" para ignorar o pacote do servidor.
+# A oferta própria deste plugin (enabled) fica desligada: ligue só se nenhum outro plugin oferecer as gotas.
 # Cuidado: com "force: true" no vane-core, ele expulsa quem recusa ou não consegue baixar qualquer pacote, inclusive este.
-# Confira o link e o sha1 antes de reiniciar o servidor.
+# Ao ligar a oferta própria, confira o link e o sha1 antes de reiniciar o servidor.
 texturas:
-  enabled: true
+  id-do-pacote-do-servidor: "5b0c9f0e-7a1d-4c56-9e52-0f3e6a1fe101"
+  enabled: false
   url: "https://raw.githubusercontent.com/VictorBSerafim/survival-fenix/main/dist/survival-fenix-textures-1.0.0.zip"
   sha1: "f00aeb45f8576f7e81d5fc0a1dd979b0906efc93"
   prompt: "Barra de sede deste servidor."

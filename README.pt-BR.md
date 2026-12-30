@@ -47,7 +47,7 @@ Ficar deitado cura meio coração a cada 6 segundos. Levantar interrompe, e deit
 ## Instalação
 
 1. Faça um backup do mundo.
-2. Coloque o [`survival-fenix-1.0.0.jar`](dist/survival-fenix-1.0.0.jar) na pasta `plugins` do servidor.
+2. Coloque o [`survival-fenix-1.0.1.jar`](dist/survival-fenix-1.0.1.jar) na pasta `plugins` do servidor.
 3. Reinicie o servidor.
 
 Todos os valores ficam em `plugins/SurvivalFenix/config.yml`.
@@ -55,7 +55,9 @@ Todos os valores ficam em `plugins/SurvivalFenix/config.yml`.
 ## Bom saber
 
 - A barra de sede é uma barra de chefe, então as mensagens acima da barra de itens continuam livres para outros plugins. Barras de chefes de verdade aparecem junto com ela.
-- O jogador recebe a oferta de um pequeno pacote de texturas com as gotas. Sem ele, vê a quantidade escrita e uma barra azul. O pacote deixa transparente o fundo das barras de chefe brancas, inclusive as de outros plugins.
+- As gotas vêm de um pacote de texturas. Sem ele, o jogador vê a quantidade escrita e uma barra azul. O pacote deixa transparente o fundo das barras de chefe brancas, inclusive as de outros plugins.
+- Por padrão, o plugin não oferece o pacote: ele espera que outro plugin ofereça as gotas com o id de `texturas.id-do-pacote-do-servidor`. Para usar o plugin sozinho, ligue `texturas.enabled`.
+- Quem vem da versão 1.0.0 mantém o `config.yml` antigo, com a oferta própria ligada. Quando outro plugin oferecer as gotas, mude `texturas.enabled` para `false`.
 - Se o [vane](https://github.com/oddlama/vane) estiver instalado com `force: true`, ele expulsa quem recusa ou não consegue baixar qualquer pacote, inclusive este.
 - Com o [SimpleRevive](https://www.derekchen.dev/) 1.5.0.0, quem está caído não tem adrenalina, cansaço nem som de coração, e a sede fica parada. O SimpleRevive é opcional.
 - Efeitos de sinalizadores e poções são mantidos.

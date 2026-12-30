@@ -1,5 +1,8 @@
 package fenix.survival;
 
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
@@ -24,8 +27,9 @@ final class ThirstBar {
     private static final TextColor WARNING = TextColor.color(0xFF7070);
 
     private final BossBar bar = BossBar.bossBar(Component.empty(), 0, BossBar.Color.BLUE, BossBar.Overlay.PROGRESS);
+    /** Packs with the drops that the player has now. One is enough, so losing another one changes nothing. */
+    private final Set<UUID> loadedPacks = new HashSet<>();
     private int shownHalves = -1;
-    private boolean hasTextures;
     private boolean visible;
 
     /** Sends something only when what is on the screen changes. Returns whether the number of half drops changed. */
@@ -50,17 +54,15 @@ final class ThirstBar {
         }
     }
 
-    void texturesLoaded(boolean loaded) {
-        if (hasTextures != loaded) {
-            hasTextures = loaded;
-            if (shownHalves >= 0) {
-                draw();
-            }
+    void texturesLoaded(UUID pack, boolean loaded) {
+        boolean changed = loaded ? loadedPacks.add(pack) : loadedPacks.remove(pack);
+        if (changed && shownHalves >= 0) {
+            draw();
         }
     }
 
     private void draw() {
-        if (hasTextures) {
+        if (!loadedPacks.isEmpty()) {
             bar.color(BossBar.Color.WHITE).progress(0).name(drops(shownHalves));
         } else {
             String amount = shownHalves % 2 == 0 ? String.valueOf(shownHalves / 2) : shownHalves / 2 + ",5";

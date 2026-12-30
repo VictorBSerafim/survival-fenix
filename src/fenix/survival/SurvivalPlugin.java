@@ -2,7 +2,9 @@ package fenix.survival;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 import org.bukkit.Bukkit;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -20,16 +22,20 @@ public final class SurvivalPlugin extends JavaPlugin implements Listener {
     private Thirst thirst;
     private LowHealth lowHealth;
     private BedRest bedRest;
+    /** This plugin's own offer, or null when it is off. */
     private TexturePack texturePack;
+    /** The pack another plugin offers with the same drops, or null. */
+    private UUID serverPack;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        ConfigurationSection textures = Objects.requireNonNull(getConfig().getConfigurationSection("texturas"));
+        serverPack = TexturePack.serverPack(textures, getLogger());
         try {
-            texturePack = getConfig().getBoolean("texturas.enabled")
-                ? TexturePack.from(Objects.requireNonNull(getConfig().getConfigurationSection("texturas"))) : null;
+            texturePack = textures.getBoolean("enabled") ? TexturePack.from(textures) : null;
         } catch (IllegalArgumentException e) {
-            getLogger().severe("Wrong value in config.yml, the textures are off: " + e.getMessage());
+            getLogger().severe("Wrong value in config.yml, this plugin's own textures are off: " + e.getMessage());
         }
         Settings settings = Settings.from(getConfig(), getLogger());
         downed = Downed.find(getLogger());
@@ -89,12 +95,14 @@ public final class SurvivalPlugin extends JavaPlugin implements Listener {
     @EventHandler
     public void onTextures(PlayerResourcePackStatusEvent event) {
         Vitals vitals = players.get(event.getPlayer());
-        if (vitals == null || texturePack == null || !event.getID().equals(texturePack.id())) {
+        UUID pack = event.getID();
+        boolean hasDrops = pack.equals(serverPack) || texturePack != null && pack.equals(texturePack.id());
+        if (vitals == null || !hasDrops) {
             return;
         }
         switch (event.getStatus()) {
-            case SUCCESSFULLY_LOADED -> vitals.bar.texturesLoaded(true);
-            case DECLINED, FAILED_DOWNLOAD, FAILED_RELOAD, INVALID_URL, DISCARDED -> vitals.bar.texturesLoaded(false);
+            case SUCCESSFULLY_LOADED -> vitals.bar.texturesLoaded(pack, true);
+            case DECLINED, FAILED_DOWNLOAD, FAILED_RELOAD, INVALID_URL, DISCARDED -> vitals.bar.texturesLoaded(pack, false);
             default -> { }
         }
     }
